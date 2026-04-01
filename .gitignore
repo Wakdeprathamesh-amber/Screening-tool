@@ -1,0 +1,18 @@
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+
+# Python env files
+backend/.env
+.env
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Local scratch files
+*.log
+*.tmp
+resume_a.txt
+resume_b.txt
