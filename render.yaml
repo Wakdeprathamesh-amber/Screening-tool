@@ -12,10 +12,13 @@ services:
       - key: OPENAI_MODEL
         value: gpt-4.1-mini
 
+  # rootDir must be frontend so Render does not see repo-root requirements.txt
+  # and auto-run Python/pip on static site builds.
   - type: web
     name: screening-assistance-frontend
     runtime: static
-    buildCommand: cd frontend && npm ci && npm run build
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
     staticPublishPath: frontend/dist
     routes:
       - type: rewrite

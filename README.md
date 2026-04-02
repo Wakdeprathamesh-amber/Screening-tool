@@ -70,6 +70,8 @@ This repo includes a Render Blueprint file: `render.yaml`.
    - Frontend: `VITE_API_BASE_URL` = your backend Render URL
 5. Redeploy frontend after setting `VITE_API_BASE_URL`.
 
+**Manual Static Site (monorepo):** If the build log shows `Installing dependencies from requirements.txt` and Python, Render is using the **repo root** as the build context. Set **Root Directory** to `frontend`, then use **Build Command** `npm ci && npm run build` and **Publish Directory** `dist` (path is relative to `frontend`). That way Render does not see the root `requirements.txt` during the static build.
+
 ### E2E Smoke Test (local)
 
 1. Start backend:
